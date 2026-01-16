@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jurnal Maluku - Berita Terupdate Daerah Maluku</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header dan Navigasi */
+        header {
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: #ffd700;
+        }
+        
+        .download-btn {
+            background-color: #ff6b35;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .download-btn:hover {
+            background-color: #e55a2b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+        }
+        
+        nav {
+            background-color: #2a5298;
+            padding: 10px 0;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .nav-menu a:hover {
+            color: #ffd700;
+        }
+        
+        .nav-menu a.active {
+            color: #ffd700;
+        }
+        
+        .nav-menu a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #ffd700;
+            border-radius: 2px;
+        }
+        
+        /* Konten Utama */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #1e3c72;
+            border-bottom: 2px solid #2a5298;
+            padding-bottom: 15px;
+        }
+        
+        .page-title h2 {
+            font-size: 2.2rem;
+        }
+        
+        .page-title p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+        
+        /* Layout Artikel */
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Artikel Utama */
+        .featured-article {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+        
+        .article-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .article-content {
+            padding: 25px;
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .article-category {
+            background-color: #2a5298;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .article-title {
+            font-size: 1.8rem;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        
+        .article-excerpt {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+        
+        .read-more {
+            display: inline-block;
+            background-color: #1e3c72;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .read-more:hover {
+            background-color: #2a5298;
+        }
+        
+        /* Grid Artikel */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .article-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+        
+        .article-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            color: #1e3c72;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+        }
+        
+        .sidebar-title {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            font-size: 1.4rem;
+        }
+        
+        .sidebar-news {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .sidebar-news li {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .sidebar-news a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .sidebar-news a:hover {
+            color: #2a5298;
+        }
+        
+        .news-time {
+            font-size: 0.8rem;
+            color: #666;
+            display: block;
+            margin-top: 5px;
+        }
+        
+        .province-info {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .province-info h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1e3c72;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+        
+        .footer-about p {
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .footer-links h3, .footer-contact h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+        
+        .footer-contact p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: #ffd700;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsif */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .article-image {
+                height: 250px;
+            }
+            
+            .article-title {
+                font-size: 1.5rem;
+            }
+            
+            .page-title h2 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* Modal untuk unduh aplikasi */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            text-align: center;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .modal-title {
+            color: #1e3c72;
+            margin-bottom: 20px;
+        }
+        
+        .app-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .app-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background-color: #f5f7fa;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            transition: background-color 0.3s;
+        }
+        
+        .app-btn:hover {
+            background-color: #e9ecef;
+        }
+        
+        .app-icon {
+            font-size: 1.8rem;
+        }
+        
+        .app-text h4 {
+            font-size: 1rem;
+            margin-bottom: 3px;
+        }
+        
+        .app-text p {
+            font-size: 0.8rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header dengan tombol unduh aplikasi -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-newspaper"></i>
+                <h1>Jurnal Maluku</h1>
+            </div>
+            <button class="download-btn" id="downloadBtn">
+                <i class="fas fa-download"></i>
+                Unduh Aplikasi
+            </button>
+        </div>
+    </header>
+    
+    <!-- Navigasi -->
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="#" class="active">Beranda</a></li>
+                <li><a href="#">Politik</a></li>
+                <li><a href="#">Ekonomi</a></li>
+                <li><a href="#">Budaya</a></li>
+                <li><a href="#">Wisata</a></li>
+                <li><a href="#">Olahraga</a></li>
+                <li><a href="#">Kesehatan</a></li>
+                <li><a href="#">Tentang</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Konten Utama -->
+    <div class="container">
+        <div class="page-title">
+            <h2>Jurnal Terkini Daerah Maluku</h2>
+            <p>Portal berita terupdate seputar Maluku dan sekitarnya</p>
+        </div>
+        
+        <div class="content-wrapper">
+            <!-- Konten Utama -->
+            <main>
+                <!-- Artikel Utama -->
+                <article class="featured-article">
+                    <img src="https://images.unsplash.com/photo-1593693397691-362ef4f458e7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Pemandangan Laut Maluku" class="article-image">
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span class="article-category">FEATURED</span>
+                            <span>27 Mei 2023 • Dibaca: 1.2k</span>
+                        </div>
+                        <h2 class="article-title">Festival Budaya Pattimura 2023: Warisan Budaya Maluku yang Tetap Lestari</h2>
+                        <p class="article-excerpt">Festival budaya tahunan yang diadakan di Ambon berhasil menarik ribuan pengunjung. Acara ini menampilkan berbagai kesenian tradisional Maluku, mulai dari tarian Cakalele hingga musik bambu. Festival ini tidak hanya menjadi ajang pelestarian budaya tetapi juga mendongkrak pariwisata daerah...</p>
+                        <a href="#" class="read-more">Baca Selengkapnya</a>
+                    </div>
+                </article>
+                
+                <!-- Grid Artikel -->
+                <div class="articles-grid">
+                    <!-- Artikel 1 -->
+                    <article class="article-card">
+                        <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Pelabuhan di Maluku" class="card-image">
+                        <div class="card-content">
+                            <div class="article-meta">
+                                <span class="article-category">EKONOMI</span>
+                                <span>25 Mei 2023</span>
+                            </div>
+                            <h3 class="card-title">Pelabuhan Yos Sudarso Ternate Mulai Operasi Penuh</h3>
+                            <p>Pelabuhan utama di Maluku Utara ini telah menyelesaikan renovasi dan dapat melayani kapal-kapal besar...</p>
+                            <a href="#" class="read-more" style="margin-top: 10px; display: inline-block;">Baca</a>
+                        </div>
+                    </article>
+                    
+                    <!-- Artikel 2 -->
+                    <article class="article-card">
+                        <img src="https://images.unsplash.com/photo-1585970480901-90d6bb2a48b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Pertanian Cengkeh Maluku" class="card-image">
+                        <div class="card-content">
+                            <div class="article-meta">
+                                <span class="article-category">PERTANIAN</span>
+                                <span>24 Mei 2023</span>
+                            </div>
+                            <h3 class="card-title">Panen Cengkeh di Maluku Meningkat 30% Tahun Ini</h3>
+                            <p>Para petani cengkeh di Maluku Tengah merayakan peningkatan hasil panen yang signifikan berkat program pemerintah...</p>
+                            <a href="#" class="read-more" style="margin-top: 10px; display: inline-block;">Baca</a>
+                        </div>
+                    </article>
+                    
+                    <!-- Artikel 3 -->
+                    <article class="article-card">
+                        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Wisata Bahari Maluku" class="card-image">
+                        <div class="card-content">
+                            <div class="article-meta">
+                                <span class="article-category">WISATA</span>
+                                <span>22 Mei 2023</span>
+                            </div>
+                            <h3 class="card-title">Pulau Banda Neira Jadi Destinasi Favorit Wisatawan Eropa</h3>
+                            <p>Keindahan alam bawah laut dan sejarah rempah-rempah menarik wisatawan mancanegara ke pulau kecil di Maluku ini...</p>
+                            <a href="#" class="read-more" style="margin-top: 10px; display: inline-block;">Baca</a>
+                        </div>
+                    </article>
+                </div>
+            </main>
+            
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h2 class="sidebar-title">Berita Terbaru</h2>
+                <ul class="sidebar-news">
+                    <li>
+                        <a href="#">
+                            <div>
+                                <strong>Gubernur Resmikan Pusat Inovasi Teknologi Maluku</strong>
+                                <span class="news-time">Hari ini, 10:45 WIT</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <div>
+                                <strong>Tim Sepakbola Maluku Juara Turnamen Nasional</strong>
+                                <span class="news-time">Kemarin, 18:30 WIT</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <div>
+                                <strong>Festival Kuliner Maluku Digelar di Jakarta</strong>
+                                <span class="news-time">26 Mei 2023, 14:20 WIT</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <div>
+                                <strong>Penemuan Spesies Ikan Baru di Perairan Maluku</strong>
+                                <span class="news-time">25 Mei 2023, 09:15 WIT</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <div>
+                                <strong>Program Beasiswa untuk Mahasiswa Maluku Diperluas</strong>
+                                <span class="news-time">24 Mei 2023, 12:40 WIT</span>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="province-info">
+                    <h3><i class="fas fa-info-circle"></i> Tentang Maluku</h3>
+                    <p>Maluku adalah sebuah provinsi di Indonesia yang terdiri dari gugusan kepulauan yang dikenal sebagai Kepulauan Maluku. Provinsi ini terkenal dengan kekayaan rempah-rempahnya, keindahan alam bawah laut, dan keragaman budaya yang unik.</p>
+                    <p>Ibu kota Maluku adalah Kota Ambon, dan provinsi ini terdiri dari 9 kabupaten dan 2 kota.</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">Jurnal Maluku</div>
+                <p>Portal berita terpercaya yang menyajikan informasi terkini seputar daerah Maluku. Mengabarkan berita politik, ekonomi, budaya, wisata, dan perkembangan daerah dengan akurat dan berimbang.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Kategori Berita</h3>
+                <ul>
+                    <li><a href="#">Politik</a></li>
+                    <li><a href="#">Ekonomi</a></li>
+                    <li><a href="#">Budaya</a></li>
+                    <li><a href="#">Wisata</a></li>
+                    <li><a href="#">Olahraga</a></li>
+                    <li><a href="#">Kesehatan</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>Kontak Kami</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Jl. Pattimura No. 12, Ambon, Maluku</p>
+                <p><i class="fas fa-phone"></i> (0911) 123456</p>
+                <p><i class="fas fa-envelope"></i> redaksi@jurnalmaluku.id</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Jurnal Maluku. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+    
+    <!-- Modal Unduh Aplikasi -->
+    <div class="modal" id="downloadModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2 class="modal-title">Unduh Aplikasi Jurnal Maluku</h2>
+            <p>Dapatkan berita terupdate dari Maluku langsung di ponsel Anda. Aplikasi tersedia untuk perangkat Android dan iOS.</p>
+            
+            <div class="app-options">
+                <a href="#" class="app-btn">
+                    <div class="app-icon">
+                        <i class="fab fa-google-play"></i>
+                    </div>
+                    <div class="app-text">
+                        <h4>Google Play</h4>
+                        <p>Unduh untuk Android</p>
+                    </div>
+                </a>
+                
+                <a href="#" class="app-btn">
+                    <div class="app-icon">
+                        <i class="fab fa-app-store-ios"></i>
+                    </div>
+                    <div class="app-text">
+                        <h4>App Store</h4>
+                        <p>Unduh untuk iOS</p>
+                    </div>
+                </a>
+            </div>
+            
+            <p style="margin-top: 20px; font-size: 0.9rem; color: #666;">Atau scan QR code berikut:</p>
+            <div style="display: flex; justify-content: center; margin-top: 15px;">
+                <div style="background-color: #f5f7fa; padding: 15px; border-radius: 8px; display: inline-block;">
+                    <div style="width: 120px; height: 120px; background-color: #333; display: flex; justify-content: center; align-items: center; color: white; font-weight: bold;">
+                        QR CODE
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Script untuk modal unduh aplikasi
+        const downloadBtn = document.getElementById('downloadBtn');
+        const downloadModal = document.getElementById('downloadModal');
+        const closeModal = document.getElementById('closeModal');
+        
+        // Tampilkan modal ketika tombol unduh diklik
+        downloadBtn.addEventListener('click', function() {
+            downloadModal.style.display = 'flex';
+        });
+        
+        // Tutup modal ketika tombol close diklik
+        closeModal.addEventListener('click', function() {
+            downloadModal.style.display = 'none';
+        });
+        
+        // Tutup modal ketika klik di luar modal
+        window.addEventListener('click', function(event) {
+            if (event.target === downloadModal) {
+                downloadModal.style.display = 'none';
+            }
+        });
+        
+        // Highlight menu navigasi aktif
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                navLinks.forEach(item => item.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
